@@ -13,18 +13,25 @@ WordPress server Pterodactyl panel par, easy setup ke saath:
 | `Dockerfile` | Custom image: Apache + PHP 8.3 + WordPress + WP-CLI + cloudflared |
 | `entrypoint.sh` / `endpoint.sh` | Server start script (dono same hain) |
 
-## Step 1 — Docker image build karo
-Egg ko custom image chahiye. Apne server/VPS par:
+## Step 1 — Docker image GitHub Actions se build karo (GHCR)
+Egg ko custom image chahiye, lekin VPS par build karne ki zaroorat nahi —
+GitHub Actions khud build karke GHCR par push karega:
 
+1. Repo me **Actions** tab → agar workflows band hain to enable karo
+2. `docs/docker-workflow.yml` ka pura content copy karo
+3. Repo me nayi file banao: **`.github/workflows/docker.yml`** aur paste karke commit karo
+   (ye file assistant push nahi kar sakta, GitHub restriction hai — ek baar khud paste karna hai)
+4. Actions me **"Docker Image"** workflow chalega, image banegi:
+   `ghcr.io/its2pawan/wordpress-egg:latest` (+ commit SHA wala tag)
+5. Pehli baar ke baad GitHub profile → **Packages → wordpress-egg → Package settings →
+   Change visibility → Public** kar do, taaki panel bina login image pull kar sake
+6. Egg ke `docker_images` me default wahi hai:
+   `ghcr.io/its2pawan/wordpress-egg:latest`
+
+Manual build (optional, apne VPS par):
 ```bash
 docker build -t wordpress-egg:latest .
-# Ya GitHub par push karke GHCR use karo:
-docker build -t ghcr.io/its2pawan/wordpress-egg:latest .
-docker push ghcr.io/its2pawan/wordpress-egg:latest
 ```
-
-Phir egg ke `docker_images` me wahi image naam rakho jo tumne push kiya
-(default: `ghcr.io/its2pawan/wordpress-egg:latest` ya local `wordpress-egg:latest`).
 
 ## Step 2 — Egg import karo
 Panel Admin → **Nests → Import Egg** → `egg.json` upload karo.
