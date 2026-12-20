@@ -25,13 +25,9 @@ GitHub Actions khud build karke GHCR par push karega:
    `ghcr.io/its2pawan/wordpress-egg:latest` (+ commit SHA wala tag)
 5. Pehli baar ke baad GitHub profile → **Packages → wordpress-egg → Package settings →
    Change visibility → Public** kar do, taaki panel bina login image pull kar sake
-6. Egg ke `docker_images` me default wahi hai:
+6. Egg ke `docker_images` me direct wahi image hai (koi local build nahi chahiye):
    `ghcr.io/its2pawan/wordpress-egg:latest`
-
-Manual build (optional, apne VPS par):
-```bash
-docker build -t wordpress-egg:latest .
-```
+   Panel server create karte hi ye image GHCR se direct pull hogi.
 
 ## Step 2 — Egg import karo
 Panel Admin → **Nests → Import Egg** → `egg.json` upload karo.

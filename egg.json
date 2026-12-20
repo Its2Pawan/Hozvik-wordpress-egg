@@ -9,8 +9,7 @@
     "description": "Hozvik WordPress egg for Pterodactyl by Its2Pawan. Apache+PHP 8.3, direct console logs (Apache access/error to stdout/stderr), auto wp-config/install, IP:PORT access, custom domain via Cloudflare Tunnel variables.",
     "features": null,
     "docker_images": {
-        "WordPress Apache PHP 8.3 (Its2Pawan)": "ghcr.io/its2pawan/wordpress-egg:latest",
-        "WordPress Apache PHP 8.3 (local build)": "wordpress-egg:latest"
+        "WordPress Apache PHP 8.3 (Its2Pawan)": "ghcr.io/its2pawan/wordpress-egg:latest"
     },
     "file_denylist": [],
     "startup": "/bin/bash /entrypoint.sh",
