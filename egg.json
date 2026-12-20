@@ -1,0 +1,167 @@
+{
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-12-20T04:11:36.029131+00:00",
+    "name": "Hozvik WordPress",
+    "author": "Its2Pawan",
+    "description": "Hozvik WordPress egg for Pterodactyl by Its2Pawan. Apache+PHP 8.3, direct console logs (Apache access/error to stdout/stderr), auto wp-config/install, IP:PORT access, custom domain via Cloudflare Tunnel variables.",
+    "features": null,
+    "docker_images": {
+        "WordPress Apache PHP 8.3 (Its2Pawan)": "ghcr.io/its2pawan/wordpress-egg:latest",
+        "WordPress Apache PHP 8.3 (local build)": "wordpress-egg:latest"
+    },
+    "file_denylist": [],
+    "startup": "/bin/bash /entrypoint.sh",
+    "config": {
+        "files": "{}",
+        "startup": "{\"done\": \"[Hozvik] WordPress is live\", \"userInteraction\": []}",
+        "logs": "{\"custom\": false, \"location\": \"logs/latest.log\"}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/bash\n# WordPress Egg install \u2014 by Its2Pawan\nset -e\ncd /mnt/server\nmkdir -p public_html\nif [ ! -f public_html/index.php ]; then\n  echo 'Downloading WordPress...'\n  curl -fsSL https://wordpress.org/latest.tar.gz -o /tmp/wordpress.tar.gz\n  tar -xzf /tmp/wordpress.tar.gz -C public_html --strip-components=1\n  rm /tmp/wordpress.tar.gz\nfi\necho 'WordPress files ready. Set DB_* variables, then start the server.'\n",
+            "container": "debian:bookworm-slim",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Database Host",
+            "description": "MySQL/MariaDB host. Panel Databases tab se milega, ya external DB ka host.",
+            "env_variable": "DB_HOST",
+            "default_value": "127.0.0.1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:255"
+        },
+        {
+            "name": "Database Port",
+            "description": "MySQL/MariaDB port.",
+            "env_variable": "DB_PORT",
+            "default_value": "3306",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|numeric|between:1,65535"
+        },
+        {
+            "name": "Database Name",
+            "description": "WordPress database ka naam.",
+            "env_variable": "DB_NAME",
+            "default_value": "wordpress",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:255"
+        },
+        {
+            "name": "Database User",
+            "description": "Database username.",
+            "env_variable": "DB_USER",
+            "default_value": "wordpress",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:255"
+        },
+        {
+            "name": "Database Password",
+            "description": "Database password. Khali chhoda to auto-install nahi hoga.",
+            "env_variable": "DB_PASSWORD",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:255"
+        },
+        {
+            "name": "Site Title",
+            "description": "WordPress site ka title.",
+            "env_variable": "SITE_TITLE",
+            "default_value": "My WordPress Site",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:255"
+        },
+        {
+            "name": "Site URL",
+            "description": "Site ka full URL (optional). Khali = IP:PORT auto. Custom domain ho to CUSTOM_DOMAIN use karo.",
+            "env_variable": "SITE_URL",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:255"
+        },
+        {
+            "name": "Custom Domain",
+            "description": "Cloudflare Tunnel wala domain, jaise blog.example.com (https:// mat lagao).",
+            "env_variable": "CUSTOM_DOMAIN",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:255"
+        },
+        {
+            "name": "Cloudflare Tunnel Token",
+            "description": "Cloudflare Zero Trust tunnel token. Set karte hi tunnel auto start hoga. Khali = sirf IP:PORT.",
+            "env_variable": "TUNNEL_TOKEN",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:1024"
+        },
+        {
+            "name": "WP Admin Username",
+            "description": "WordPress admin username (first install par).",
+            "env_variable": "WP_ADMIN_USER",
+            "default_value": "admin",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:255"
+        },
+        {
+            "name": "WP Admin Password",
+            "description": "WordPress admin password (first install par). Khali = browser me setup wizard.",
+            "env_variable": "WP_ADMIN_PASSWORD",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:255"
+        },
+        {
+            "name": "WP Admin Email",
+            "description": "WordPress admin email.",
+            "env_variable": "WP_ADMIN_EMAIL",
+            "default_value": "admin@example.com",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|email|max:255"
+        },
+        {
+            "name": "PHP Memory Limit",
+            "description": "PHP memory_limit, jaise 256M ya 512M.",
+            "env_variable": "PHP_MEMORY_LIMIT",
+            "default_value": "256M",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:255"
+        },
+        {
+            "name": "PHP Upload Max",
+            "description": "Upload size limit, jaise 64M ya 128M.",
+            "env_variable": "PHP_UPLOAD_MAX",
+            "default_value": "64M",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:255"
+        },
+        {
+            "name": "WP Debug",
+            "description": "1 = debug on, 0 = off.",
+            "env_variable": "WP_DEBUG",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:0,1"
+        }
+    ]
+}
